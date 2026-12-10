@@ -6,6 +6,14 @@
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); };
   var OVERRIDE = { 'word-guess': '/wordle-unlimited/' };
 
+  /* A fresh visit starts in light mode. Only a saved user choice can enable dark mode. */
+  try {
+    var savedTheme = localStorage.getItem('c6x-theme');
+    document.documentElement.dataset.theme = savedTheme === 'dark' ? 'dark' : 'light';
+  } catch (e) {
+    document.documentElement.dataset.theme = 'light';
+  }
+
   function slug(id) { return id.replace(/-+/g, '-').replace(/^-|-$/g, ''); }
   function gameUrl(g) { return OVERRIDE[g.id] || '/game/' + slug(g.id) + '/'; }
   function toast(msg) {
