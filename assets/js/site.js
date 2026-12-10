@@ -295,7 +295,7 @@
         '<span class="quiz-invite-kicker">A QUICK BRAIN BREAK</span>' +
         '<strong>Ready to test what you know?</strong>' +
         '<p>Explore fun quizzes about American history, culture, sports and more.</p>' +
-        '<a class="quiz-invite-cta" href="https://americanquizz.com/">Play AmericanQuizz <span aria-hidden="true">→</span></a>' +
+        '<a class="quiz-invite-cta" href="https://americanquizz.com/">Play AmericanQuizz</a>' +
       '</div>' +
       '<button class="quiz-invite-close" type="button" aria-label="Dismiss AmericanQuizz invitation">&times;</button>';
     document.body.appendChild(invite);
