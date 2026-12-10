@@ -257,6 +257,82 @@
     });
   }
 
+  /* AmericanQuizz partner link and invitation across the site. */
+  function setupAmericanQuizzPromo() {
+    var footer = $('.footer .footer-inner');
+    if (footer) {
+      var headings = Array.prototype.slice.call(footer.querySelectorAll('.footer-h'));
+      var exploreHeading = headings.find(function (heading) {
+        return heading.textContent.trim().toLowerCase() === 'explore';
+      });
+      var exploreList = exploreHeading && exploreHeading.nextElementSibling;
+      if (exploreList && exploreList.tagName === 'UL' && !exploreList.querySelector('[data-americanquizz-link]')) {
+        var item = document.createElement('li');
+        var partnerLink = document.createElement('a');
+        partnerLink.href = 'https://americanquizz.com/';
+        partnerLink.textContent = 'AmericanQuizz — American quizzes';
+        partnerLink.setAttribute('data-americanquizz-link', '');
+        item.appendChild(partnerLink);
+        exploreList.appendChild(item);
+      }
+    }
+
+    var dismissedUntil = 0;
+    try {
+      dismissedUntil = Number(localStorage.getItem('ugusa-americanquizz-dismissed-until') || 0);
+    } catch (e) {}
+    if (dismissedUntil > Date.now()) return;
+
+    var invite = document.createElement('aside');
+    invite.className = 'quiz-invite';
+    invite.hidden = true;
+    invite.setAttribute('role', 'region');
+    invite.setAttribute('aria-label', 'Invitation to play AmericanQuizz');
+    invite.setAttribute('aria-live', 'polite');
+    invite.innerHTML =
+      '<div class="quiz-invite-mark" aria-hidden="true">AQ</div>' +
+      '<div class="quiz-invite-copy">' +
+        '<span class="quiz-invite-kicker">A QUICK BRAIN BREAK</span>' +
+        '<strong>Ready to test what you know?</strong>' +
+        '<p>Explore fun quizzes about American history, culture, sports and more.</p>' +
+        '<a class="quiz-invite-cta" href="https://americanquizz.com/">Play AmericanQuizz <span aria-hidden="true">→</span></a>' +
+      '</div>' +
+      '<button class="quiz-invite-close" type="button" aria-label="Dismiss AmericanQuizz invitation">&times;</button>';
+    document.body.appendChild(invite);
+
+    function rememberDismissal(days) {
+      try {
+        localStorage.setItem('ugusa-americanquizz-dismissed-until', String(Date.now() + days * 24 * 60 * 60 * 1000));
+      } catch (e) {}
+    }
+
+    function trackInvite(eventName) {
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', eventName, { destination: 'https://americanquizz.com/' });
+      }
+    }
+
+    function closeInvite() {
+      rememberDismissal(1);
+      invite.classList.remove('is-visible');
+      window.setTimeout(function () { invite.hidden = true; }, 220);
+      trackInvite('americanquizz_invitation_dismissed');
+    }
+
+    invite.querySelector('.quiz-invite-close').addEventListener('click', closeInvite);
+    invite.querySelector('.quiz-invite-cta').addEventListener('click', function () {
+      rememberDismissal(7);
+      trackInvite('americanquizz_invitation_clicked');
+    });
+
+    window.setTimeout(function () {
+      invite.hidden = false;
+      window.requestAnimationFrame(function () { invite.classList.add('is-visible'); });
+    }, 6500);
+  }
+
+  setupAmericanQuizzPromo();
+
   setupPWAInstall();
 
   /* theme (same storage key as Classroom 6X) */
