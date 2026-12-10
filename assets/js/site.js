@@ -9,9 +9,12 @@
   /* A fresh visit starts in light mode. Only a saved user choice can enable dark mode. */
   try {
     var savedTheme = localStorage.getItem('c6x-theme');
-    document.documentElement.dataset.theme = savedTheme === 'dark' ? 'dark' : 'light';
+    var initialTheme = savedTheme === 'dark' ? 'dark' : 'light';
+    document.documentElement.dataset.theme = initialTheme;
+    document.documentElement.dataset.userTheme = initialTheme;
   } catch (e) {
     document.documentElement.dataset.theme = 'light';
+    document.documentElement.dataset.userTheme = 'light';
   }
 
   function slug(id) { return id.replace(/-+/g, '-').replace(/^-|-$/g, ''); }
@@ -346,8 +349,9 @@
   /* theme (same storage key as Classroom 6X) */
   var themeBtn = $('#themeBtn');
   if (themeBtn) themeBtn.addEventListener('click', function () {
-    var t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    var t = document.documentElement.dataset.userTheme === 'dark' ? 'light' : 'dark';
     document.documentElement.dataset.theme = t;
+    document.documentElement.dataset.userTheme = t;
     try { localStorage.setItem('c6x-theme', t); } catch (e) {}
   });
 
