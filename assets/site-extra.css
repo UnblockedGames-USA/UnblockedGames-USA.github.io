@@ -313,3 +313,35 @@ html:not([data-user-theme="dark"]){
 }
 html:not([data-user-theme="dark"]) .i-sun{display:none!important}
 html:not([data-user-theme="dark"]) .i-moon{display:block!important}
+
+
+/* ---------- Fixed sidebar partner link ---------- */
+.sidebar{
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  padding-bottom:max(12px,env(safe-area-inset-bottom));
+}
+.sidebar nav{
+  flex:1 1 auto;
+  min-height:0;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+}
+.sidebar-bottom{
+  flex:0 0 auto;
+  margin-top:8px;
+  padding:10px 4px 0;
+  border-top:1px solid var(--line);
+  background:var(--bg);
+}
+.sidebar-bottom-link{
+  border:1px solid var(--line);
+  background:var(--surface);
+  font-weight:600;
+}
+.sidebar-bottom-link .ic{color:var(--primary)}
+.sidebar-bottom-link:hover{
+  border-color:var(--primary);
+  background:var(--surface-2);
+}
