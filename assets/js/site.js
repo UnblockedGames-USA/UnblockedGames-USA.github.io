@@ -357,6 +357,23 @@
 
   /* sidebar drawer (phones and tablets) */
   var side = $('#sidebar'), scrim = $('#scrim'), menuBtn = $('#menuBtn');
+  function setupSidebarPartner() {
+    if (!side || side.querySelector('.sidebar-bottom')) return;
+    var nav = side.querySelector('nav');
+    if (!nav) return;
+    var partner = document.createElement('div');
+    partner.className = 'sidebar-bottom';
+    partner.innerHTML =
+      '<a class="side-link sidebar-bottom-link" href="https://krillion-answers-today.com/">' +
+        '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          '<rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect>' +
+          '<rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect>' +
+        '</svg><span>Krillion Answers Today</span>' +
+      '</a>';
+    nav.insertAdjacentElement('afterend', partner);
+  }
+  setupSidebarPartner();
+
   function setMenu(open) {
     if (!side) return;
     side.classList.toggle('open', open);
