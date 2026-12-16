@@ -133,6 +133,9 @@ def header_nav(active=None):
     <p class="side-title">Categories</p>
     {cats}
   </nav>
+  <div class="sidebar-bottom">
+    <a class="side-link sidebar-bottom-link" href="https://krillion-answers-today.com/">{ic("grid")}<span>Krillion Answers Today</span></a>
+  </div>
 </aside>
 <div class="scrim" id="scrim" hidden></div>
 '''
